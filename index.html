@@ -130,7 +130,7 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
   <header>
     <span class="board">TO LET</span>
     <h1>Brookefield Rental Shortlist</h1>
-    <p class="lead" id="lead">1BHK and 2BHK flats up to ₹35k all-in in Brookefield, AECS Layout and BEML Layout, for a woman living on her own. Ranked with safety first: quiet inner lanes, gated or secured buildings, then light, water and furnishing. Rent counts little; equal scores are ordered cheapest first. Ground-floor flats are left out.</p>
+    <p class="lead" id="lead">1BHK and 2BHK flats up to ₹35k all-in in Brookefield, AECS Layout and BEML Layout, for a woman living on her own. Ranked with safety first: quiet inner lanes, gated or secured buildings, then light, water and furnishing. Rent counts little; equal scores are ordered cheapest first. Well-equipped gated societies up to about 2.8 km away (Munnekolala, Kundalahalli and others) are included under "Gated nearby". Ground-floor flats appear only in such societies or in quiet inner lanes.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Lists">
@@ -285,8 +285,8 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
   var WATER={CORP_BORE:'Cauvery + borewell',CORPORATION:'Cauvery',BOREWELL:'Borewell only'};
   var TEN={ANYONE:'Anyone',BACHELOR:'Bachelors',BACHELOR_MALE:'Men only',BACHELOR_FEMALE:'Women only',FAMILY:'Family only',COMPANY:'Company lease'};
   var FACE={N:'North',E:'East',S:'South',W:'West',NE:'North-east',NW:'North-west',SE:'South-east',SW:'South-west'};
-  var AREAS=[['bro','Brookefield'],['aec','AECS Layout'],['bem','BEML Layout']];
-  function areaOf(loc){loc=(loc||'').toLowerCase(); if(/aecs/.test(loc))return 'aec'; if(/beml/.test(loc))return 'bem'; return 'bro';}
+  var AREAS=[['bro','Brookefield'],['aec','AECS Layout'],['bem','BEML Layout'],['out','Gated nearby / other']];
+  function areaOf(loc){loc=(loc||'').toLowerCase(); if(/^near|munnek|marath|thubar|kundal|doddanek|not clear/.test(loc))return 'out'; if(/aecs/.test(loc))return 'aec'; if(/beml/.test(loc))return 'bem'; return 'bro';}
   var OK={all:null,man:['ANYONE','BACHELOR','BACHELOR_MALE'],woman:['ANYONE','BACHELOR','BACHELOR_FEMALE'],family:['ANYONE','FAMILY'],company:['ANYONE','COMPANY']};
   var KEY='shortlist-v1', stars={}, prefs={}, me='';
   try{stars=JSON.parse(localStorage.getItem(KEY+'-stars')||'{}')||{};}catch(e){}
